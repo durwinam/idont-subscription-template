@@ -4415,6 +4415,53 @@
     .globe-copy small { color: var(--muted); font-size: 12.5px; transition: opacity .5s; }
     .globe-card.touched .globe-copy small { opacity: 0; }
     @media (max-width: 560px) { .globe-card { height: 340px; } .globe-copy { inset-block-start: 14px; inset-inline: 16px; } .globe-copy strong { font-size: 17px; } }
+
+    /* ---------- Config Deck (3D coverflow of real configs) ---------- */
+    .globe-card { --c: 168, 85, 247; height: 420px; perspective: none; }
+    .globe-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 50% 66%, rgba(var(--c), .26), transparent 70%); transition: background .6s; }
+    .globe-card::after { content: ""; position: absolute; left: -30%; right: -30%; bottom: -8%; height: 55%; pointer-events: none; opacity: .5;
+      background: linear-gradient(rgba(var(--c), .55) 1px, transparent 1px) 0 0 / 100% 38px, linear-gradient(90deg, rgba(var(--c), .45) 1px, transparent 1px) 0 0 / 38px 100%;
+      transform: perspective(300px) rotateX(62deg); transform-origin: 50% 100%; -webkit-mask: linear-gradient(transparent, #000 80%); mask: linear-gradient(transparent, #000 80%); animation: idFloor 2.6s linear infinite; }
+    .deck { position: absolute; left: 0; right: 0; top: 108px; height: 236px; perspective: 900px; touch-action: pan-y; cursor: grab; user-select: none; z-index: 3; }
+    .deck:active { cursor: grabbing; }
+    .dk { --dw: min(78%, 330px); position: absolute; left: 50%; top: 50%; width: var(--dw); height: 176px; padding: 14px 16px 14px; box-sizing: border-box; border-radius: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; will-change: transform, opacity; transform-style: preserve-3d;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03)), rgba(14, 8, 30, .82);
+      border: 1px solid rgba(var(--c), .5); box-shadow: 0 22px 50px rgba(0, 0, 0, .5), 0 0 34px rgba(var(--c), .2), inset 0 1px 0 rgba(255, 255, 255, .25); overflow: hidden; }
+    html[data-theme="light"] .dk { background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(255, 255, 255, .8)); box-shadow: 0 20px 44px rgba(40, 110, 180, .25), 0 0 30px rgba(var(--c), .22), inset 0 1px 0 #fff; }
+    .dk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(120% 90% at 100% 0%, rgba(var(--c), .35), transparent 55%); }
+    .dk.on::before { opacity: 1; }
+    .dk.on { border-color: rgba(var(--c), .95); box-shadow: 0 26px 60px rgba(0, 0, 0, .55), 0 0 56px rgba(var(--c), .55), inset 0 1px 0 rgba(255, 255, 255, .35); }
+    .dk.on::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .22), transparent); animation: idDkShine 4.2s ease-in-out infinite; }
+    @keyframes idDkShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+    .dk-top { display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+    .dk-badge { padding: 4px 11px; border-radius: 99px; font-size: 11px; font-weight: 850; letter-spacing: .06em; color: rgb(var(--c)); background: rgba(var(--c), .16); border: 1px solid rgba(var(--c), .5); }
+    html[data-theme="light"] .dk-badge { color: rgb(var(--c)); filter: saturate(1.2) brightness(.8); }
+    .dk-chip { padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 700; color: var(--muted); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); }
+    html[data-theme="light"] .dk-chip { background: rgba(24, 62, 112, .06); border-color: rgba(24, 62, 112, .12); }
+    .dk-idx { margin-inline-start: auto; font-size: 11px; font-weight: 700; color: var(--faint); }
+    .dk-name { position: relative; z-index: 1; overflow: hidden; white-space: nowrap; font-size: 21px; font-weight: 850; line-height: 1.5; color: var(--ink); }
+    .dk-name .mq-in { display: inline-flex; will-change: transform; }
+    .dk-name b { font-weight: inherit; padding-inline-end: 38px; }
+    .dk-name.mq { -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .dk-name.mq .mq-in { animation: idMq var(--mqt, 9s) linear infinite; }
+    @keyframes idMq { from { transform: translateX(0); } to { transform: translateX(calc(var(--mqd, -1) * 50%)); } }
+    .dk-actions { display: flex; gap: 8px; position: relative; z-index: 1; pointer-events: none; }
+    .dk.on .dk-actions { pointer-events: auto; }
+    .dk-btn { height: 40px; border-radius: 14px; border: 1px solid rgba(var(--c), .5); background: rgba(var(--c), .12); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .dk-btn svg { width: 17px; height: 17px; }
+    .dk-copy { flex: 1; background: linear-gradient(135deg, rgba(var(--c), .95), rgba(var(--c), .6)); border-color: transparent; color: #fff; box-shadow: 0 8px 22px rgba(var(--c), .45); text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+    .dk-btn:active { transform: scale(.95); } .dk-btn.copied { box-shadow: 0 0 0 3px rgba(52, 211, 153, .6); }
+    .deck-dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 7px; z-index: 4; }
+    .deck-dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(255, 255, 255, .25); cursor: pointer; transition: width .35s, background .35s, box-shadow .35s; }
+    html[data-theme="light"] .deck-dots i { background: rgba(24, 62, 112, .22); }
+    .deck-dots i.on { width: 26px; background: rgb(var(--c)); box-shadow: 0 0 14px rgba(var(--c), .9); }
+    @media (max-width: 560px) { .globe-card { height: 400px; } .deck { top: 100px; } .dk { --dw: 80%; } .dk-name { font-size: 19px; } }
+    @media (prefers-reduced-motion: reduce) { .dk-name.mq .mq-in, .dk.on::after, .globe-card::after { animation: none !important; } }
+    .dk:not(.on) .dk-actions { opacity: 0; transition: opacity .3s; }
+    .dk:not(.on) { filter: saturate(.7) brightness(.8); }
+    html[data-theme="light"] .dk:not(.on) { filter: saturate(.8) brightness(.97); }
 </style>
 </head>
 <body data-view="account" class="booting">
@@ -4527,7 +4574,7 @@
               </svg>
             </div>
 
-            <section class="globe-card" id="globe-card"><canvas id="globe" aria-hidden="true"></canvas><div class="globe-copy"><span class="globe-kicker" data-i18n="globeKicker">مدار امن</span><strong data-i18n="globeTitle">دنیا، دور اتصال شما می‌چرخد</strong><small data-i18n="globeHint">بکشش و بچرخانش · حلقهٔ دورش مصرف حجم توئه</small></div></section>
+            <section class="globe-card" id="globe-card"><div class="deck" id="deck"></div><div class="deck-dots" id="deck-dots"></div><div class="globe-copy"><span class="globe-kicker" data-i18n="globeKicker">مدار امن</span><strong data-i18n="globeTitle">دنیا، دور اتصال شما می‌چرخد</strong><small data-i18n="globeHint">بکشش و بچرخانش · حلقهٔ دورش مصرف حجم توئه</small></div></section>
             <div class="quota" id="quota">
               <div class="quota-head"><span class="quota-title" data-i18n="quotaTitle">مصرف حجم</span><span class="quota-val" id="quota-val">—</span></div>
               <div class="quota-track"><i class="quota-fill" id="quota-fill"></i><span class="quota-ticks"></span></div>
@@ -4752,7 +4799,7 @@
       gb: "گیگابایت",
       tb: "ترابایت",
       usageTotal: "مصرف این بازه",
-      quotaTitle: "مصرف حجم", usagePeak: "بیشترین مصرف", usageAvg: "میانگین", usageTrend: "روند", globeKicker: "مدار کانفیگ‌ها", globeTitle: "کانفیگ‌هات دور اکانتت می‌چرخن", globeHint: "روی هر گره بزن تا کپی شه · حلقهٔ وسط مصرف حجمته",
+      quotaTitle: "مصرف حجم", usagePeak: "بیشترین مصرف", usageAvg: "میانگین", usageTrend: "روند", globeKicker: "کانفیگ‌های تو", globeTitle: "کانفیگ‌هات، یه ضرب‌دست", globeHint: "بکش تا بچرخه · روی کارت وسط بزن تا کپی شه",
       lowTraffic: "حجم اشتراک رو به پایان است",
       lowTime: "زمان اشتراک رو به پایان است",
       noConfig: "کانفیگی برای نمایش نیست",
@@ -4830,7 +4877,7 @@
       gb: "GB",
       tb: "TB",
       usageTotal: "Traffic in range",
-      quotaTitle: "Data usage", usagePeak: "Peak", usageAvg: "Average", usageTrend: "Trend", globeKicker: "Config orbit", globeTitle: "Your configs, orbiting your account", globeHint: "Tap a node to copy it · the center ring is your data usage",
+      quotaTitle: "Data usage", usagePeak: "Peak", usageAvg: "Average", usageTrend: "Trend", globeKicker: "Your configs", globeTitle: "Your configs, one swipe away", globeHint: "Drag to spin · tap the center card to copy",
       lowTraffic: "Your remaining traffic is low",
       lowTime: "Your subscription expires soon",
       noConfig: "No configs to show",
@@ -6530,161 +6577,122 @@
   }, { passive: true });
 
 
-  /* ---- "Config Orbit": every real config of the user is a node orbiting their account hub ---- */
+  /* ---- "Config Deck": a 3D coverflow of the user's real configs — readable names (auto-marquee), copy / QR ---- */
   (function () {
-    var cv = document.getElementById("globe"), card = document.getElementById("globe-card");
-    if (!cv || !card || !cv.getContext) return;
-    var ctx = cv.getContext("2d"), root = document.documentElement;
-    var W = 0, H = 0, cx = 0, cy = 0, rx = 1, ry = 1, hubR = 34, ang = 0, speed = .00016, base = .00016;
-    var drag = false, moved = 0, lx = 0, hover = -1, visible = true, raf = 0, last = 0, colT = 0, sig = "", ripples = [];
-    var items = [], rects = [], light = false, rtl = true, narrow = false;
-    var cols = { a: "168,85,247", b: "34,211,238", c: "255,46,147", d: "255,200,40" };
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var card = document.getElementById("globe-card"), deck = document.getElementById("deck"), dotsEl = document.getElementById("deck-dots");
+    if (!card || !deck) return;
     var TYPE = { VLESS: "168,85,247", VMess: "34,211,238", Trojan: "255,46,147", Shadowsocks: "255,150,60", WireGuard: "52,211,153", Hysteria: "255,110,70" };
-    var MAXN = 8;
+    var items = [], els = [], pos = 0, target = 0, raf = 0, last = 0, drag = false, sx = 0, spos = 0, moved = 0, sig = "", visible = true, hold = 0, dirn = 1, step = 150;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function meta(raw) {
+      var net = "", sec = "";
+      try {
+        if (/^vmess:/i.test(raw)) { var d = JSON.parse(b64(raw.slice(8))); net = d.net || ""; sec = d.tls || ""; }
+        else { var u = new URL(raw); net = u.searchParams.get("type") || u.searchParams.get("network") || ""; sec = u.searchParams.get("security") || ""; }
+      } catch (e) {}
+      return { net: net, sec: sec };
+    }
+    function chips(m) {
+      return [m.net, m.sec].filter(function (v) { return v && v !== "none"; }).map(function (v) { return '<span class="dk-chip">' + esc(String(v).toUpperCase()) + '</span>'; }).join("");
+    }
+    function build() {
+      var n = items.length;
+      deck.innerHTML = items.map(function (it, i) {
+        return '<article class="dk" data-i="' + i + '" style="--c:' + it.rgb + '">' +
+          '<div class="dk-top"><span class="dk-badge">' + esc(it.type) + '</span>' + chips(it.meta) + '<span class="dk-idx">' + num(i + 1) + '/' + num(n) + '</span></div>' +
+          '<div class="dk-name" dir="auto"><span class="mq-in"><b>' + esc(it.name) + '</b></span></div>' +
+          '<div class="dk-actions"><button class="dk-btn dk-copy" type="button" data-a="copy">' + svg("copy") + '<span>' + esc(tr("copy")) + '</span></button>' +
+          '<button class="dk-btn dk-qr" type="button" data-a="qr" aria-label="' + esc(tr("qr")) + '">' + svg("qr") + '</button></div></article>';
+      }).join("");
+      els = [].slice.call(deck.querySelectorAll(".dk"));
+      dotsEl.innerHTML = items.map(function (_, i) { return '<i data-i="' + i + '"></i>'; }).join("");
+      measure(); layout();
+    }
+    function measure() {
+      els.forEach(function (el) {
+        var wrap = el.querySelector(".dk-name"), inner = wrap.querySelector(".mq-in"), b = inner.querySelector("b");
+        if (wrap.classList.contains("mq") || !wrap.clientWidth) return;
+        if (b.scrollWidth > wrap.clientWidth + 2) {
+          var c = b.cloneNode(true); c.setAttribute("aria-hidden", "true"); inner.appendChild(c);
+          wrap.style.setProperty("--mqd", getComputedStyle(wrap).direction === "rtl" ? 1 : -1);
+          wrap.style.setProperty("--mqt", Math.max(6, b.scrollWidth / 28) + "s");
+          wrap.classList.add("mq");
+        }
+      });
+    }
     function sync() {
       var links = (state && state.links) || [], key = links.length + "|" + (links[0] || "").slice(0, 40) + (links[links.length - 1] || "").slice(-20);
-      if (key === sig) return;
-      sig = key;
-      var shown = links.slice(0, links.length > MAXN ? MAXN - 1 : MAXN);
-      items = shown.map(function (raw, i) {
+      if (key === sig) return; sig = key;
+      items = links.map(function (raw, i) {
         var t = linkType(raw), nm = configName(raw) || t + " " + (i + 1);
-        return { raw: raw, type: t, name: nm.length > 17 ? nm.slice(0, 16) + "…" : nm, rgb: TYPE[t] || cols.a };
+        return { raw: raw, type: t, name: nm, rgb: TYPE[t] || "168,85,247", meta: meta(raw) };
       });
-      if (links.length > MAXN) items.push({ more: links.length - (MAXN - 1), type: "", name: "+" + (links.length - (MAXN - 1)), rgb: cols.c });
       card.style.display = links.length ? "" : "none";
-      if (!raf) kick();
+      target = Math.min(target, Math.max(0, items.length - 1)); pos = Math.min(pos, items.length - 1);
+      if (links.length) build();
     }
-    function readCols() {
-      var cs = getComputedStyle(root);
-      function g(n, d) { var v = cs.getPropertyValue(n).trim(); return v ? v.replace(/\s/g, "") : d; }
-      cols.a = g("--ac-rgb", cols.a); cols.b = g("--ac2-rgb", cols.b); cols.c = g("--ac3-rgb", cols.c);
-      light = root.getAttribute("data-theme") === "light"; rtl = root.getAttribute("dir") === "rtl";
-    }
-    function size() {
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = card.clientWidth; H = card.clientHeight;
-      if (!W || !H) return;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      readCols(); narrow = W < 560;
-      rx = Math.min(W * (narrow ? .34 : .36), 360); ry = rx * (narrow ? .46 : .34);
-      cx = W / 2; cy = H * (narrow ? .64 : .60); hubR = narrow ? 30 : 36;
-      draw(performance.now());
-    }
-    function quota() {
-      var f = document.getElementById("quota-fill"), v = document.getElementById("quota-val");
-      return { pct: f ? (parseFloat(f.style.getPropertyValue("--w")) || 0) / 100 : 0, inf: !!v && v.textContent === "∞" };
-    }
-    function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
-    function pos(i, n) {
-      var a = ang + i / n * 6.2832, z = Math.sin(a);
-      return { x: cx + rx * Math.cos(a), y: cy + ry * z, z: z, s: .78 + .22 * (z + 1) / 2, al: .72 + .28 * (z + 1) / 2 };
-    }
-    function drawNode(it, p, i, now) {
-      var hov = hover === i, s = p.s * (hov ? 1.1 : 1), fnt = (narrow ? 11 : 12.5) * s;
-      ctx.font = "700 " + fnt + "px Vazirmatn, system-ui, sans-serif";
-      var tw = ctx.measureText(it.name).width, tt = it.type ? it.type.toUpperCase() : "";
-      var w = Math.max(tw, 40) + 30 * s, h = 40 * s, x = p.x - w / 2, y = p.y - h / 2;
-      rects[i] = [x, y, w, h];
-      ctx.globalAlpha = p.al;
-      if (hov || p.z > .6) { ctx.shadowColor = "rgba(" + it.rgb + "," + (hov ? .95 : .55) + ")"; ctx.shadowBlur = hov ? 26 : 14; }
-      ctx.fillStyle = light ? "rgba(255,255,255,.94)" : "rgba(14,8,30,.86)"; rr(x, y, w, h, 14 * s); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(" + it.rgb + "," + (hov ? 1 : .75) + ")"; ctx.lineWidth = hov ? 1.8 : 1.2; ctx.stroke();
-      ctx.fillStyle = "rgb(" + it.rgb + ")"; rr(x + 8 * s, y + 8 * s, 3 * s, h - 16 * s, 2); ctx.fill();
-      ctx.textAlign = "center";
-      if (tt) { ctx.font = "800 " + 8.5 * s + "px system-ui, sans-serif"; ctx.fillStyle = "rgb(" + it.rgb + ")"; ctx.fillText(tt, p.x + 3 * s, y + 14.5 * s); }
-      ctx.font = "700 " + fnt + "px Vazirmatn, system-ui, sans-serif"; ctx.fillStyle = light ? "#0b2a4a" : "#fff";
-      ctx.fillText(it.name, p.x + 3 * s, y + (tt ? 30 : 25) * s);
-      ctx.globalAlpha = 1;
-    }
-    function draw(now) {
-      if (!W) return;
-      var dt = Math.min(50, now - last || 16); last = now;
-      if (now - colT > 800) { colT = now; readCols(); }
-      if (!drag && !reduce) { ang += speed * dt * (hover >= 0 ? .15 : 1); speed += (base - speed) * .002 * dt; }
-      ctx.clearRect(0, 0, W, H);
-      var n = items.length, i, p, q = quota(), pts = [];
-      rects.length = n;
-      // orbit rings
-      var og = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
-      og.addColorStop(0, "rgba(" + cols.a + ",.05)"); og.addColorStop(.5, "rgba(" + cols.b + ",.38)"); og.addColorStop(1, "rgba(" + cols.c + ",.08)");
-      ctx.strokeStyle = og; ctx.lineWidth = 1.2; ctx.setLineDash([3, 7]); ctx.lineDashOffset = -now / 60;
-      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 6.2832); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(cx, cy, rx * .62, ry * .62, 0, 0, 6.2832); ctx.globalAlpha = .5; ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]);
-      for (i = 0; i < n; i++) pts.push(pos(i, n));
-      // energy lines + flowing packets
-      for (i = 0; i < n; i++) {
-        p = pts[i];
-        var mx = (p.x + cx) / 2, my = Math.min(p.y, cy) - 26;
-        ctx.strokeStyle = "rgba(" + items[i].rgb + "," + (.16 + .2 * p.al).toFixed(2) + ")"; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(mx, my, cx, cy); ctx.stroke();
-        if (items[i].more) continue;
-        for (var k = 0; k < 2; k++) {
-          var t = ((now / 2600 + i * .21 + k * .5) % 1), u = 1 - t;
-          var bx = u * u * p.x + 2 * u * t * mx + t * t * cx, by = u * u * p.y + 2 * u * t * my + t * t * cy;
-          var gg = ctx.createRadialGradient(bx, by, 0, bx, by, 7); gg.addColorStop(0, "rgba(" + items[i].rgb + ",.95)"); gg.addColorStop(1, "rgba(" + items[i].rgb + ",0)");
-          ctx.globalAlpha = Math.min(1, t * 4) * Math.min(1, (1 - t) * 4); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(bx, by, 7, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
-        }
+    function layout() {
+      var n = els.length; if (!n) return;
+      var dw = els[0].offsetWidth || 260; step = dw * .74;
+      for (var i = 0; i < n; i++) {
+        var d = i - pos, ad = Math.abs(d), sg = d < 0 ? -1 : 1, e = els[i];
+        var x = sg * (Math.min(ad, 1) * step + Math.max(0, ad - 1) * step * .42), z = -Math.min(ad, 3) * 130, ry = Math.max(-58, Math.min(58, -d * 46)), s = 1 - Math.min(ad, 2) * .07;
+        e.style.transform = "translate(-50%,-50%) translate3d(" + x.toFixed(1) + "px,0," + z.toFixed(0) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + s.toFixed(3) + ")";
+        e.style.opacity = ad > 3 ? 0 : Math.max(0, 1 - ad * .24).toFixed(2);
+        e.style.zIndex = 100 - Math.round(ad * 10);
+        e.classList.toggle("on", ad < .5);
+        e.style.visibility = ad > 3.2 ? "hidden" : "";
       }
-      // back nodes, hub, front nodes
-      var order = pts.map(function (_, idx) { return idx; }).sort(function (a, b) { return pts[a].z - pts[b].z; });
-      for (i = 0; i < n; i++) if (pts[order[i]].z < 0) drawNode(items[order[i]], pts[order[i]], order[i], now);
-      // hub
-      var pulse = (now / 1800) % 1, hg = ctx.createRadialGradient(cx, cy, hubR * .5, cx, cy, hubR * 3);
-      hg.addColorStop(0, "rgba(" + cols.a + ",.55)"); hg.addColorStop(1, "rgba(" + cols.a + ",0)");
-      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cy, hubR * 3, 0, 6.2832); ctx.fill();
-      ctx.strokeStyle = "rgba(" + cols.b + "," + ((1 - pulse) * .6).toFixed(2) + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, hubR + 12 + pulse * 34, 0, 6.2832); ctx.stroke();
-      var orb = ctx.createRadialGradient(cx - hubR * .35, cy - hubR * .4, 2, cx, cy, hubR);
-      orb.addColorStop(0, light ? "#ffffff" : "rgba(255,255,255,.9)"); orb.addColorStop(.35, "rgb(" + cols.b + ")"); orb.addColorStop(1, "rgb(" + cols.a + ")");
-      ctx.shadowColor = "rgb(" + cols.a + ")"; ctx.shadowBlur = 26; ctx.fillStyle = orb; ctx.beginPath(); ctx.arc(cx, cy, hubR, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0;
-      // real data-usage ring around the hub
-      var rr0 = hubR + 9; ctx.lineWidth = 4; ctx.lineCap = "round";
-      ctx.strokeStyle = "rgba(" + cols.a + ",.25)"; ctx.beginPath(); ctx.arc(cx, cy, rr0, 0, 6.2832); ctx.stroke();
-      if (q.inf) { ctx.setLineDash([2, 8]); ctx.strokeStyle = "rgba(" + cols.b + ",.8)"; ctx.lineDashOffset = -now / 40; ctx.beginPath(); ctx.arc(cx, cy, rr0, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]); }
-      else if (q.pct > .004) { ctx.strokeStyle = "rgb(" + cols.c + ")"; ctx.shadowColor = "rgb(" + cols.c + ")"; ctx.shadowBlur = 12; ctx.beginPath(); ctx.arc(cx, cy, rr0, -Math.PI / 2, -Math.PI / 2 + Math.min(1, q.pct) * 6.2832); ctx.stroke(); ctx.shadowBlur = 0; }
-      ctx.lineCap = "butt";
-      ctx.fillStyle = light ? "#0b2a4a" : "#fff"; ctx.textAlign = "center"; ctx.font = "850 " + (narrow ? 17 : 20) + "px Vazirmatn, system-ui, sans-serif";
-      ctx.fillText(Number(state.links.length).toLocaleString(rtl ? "fa-IR" : "en-US"), cx, cy + 7);
-      for (i = 0; i < n; i++) if (pts[order[i]].z >= 0) drawNode(items[order[i]], pts[order[i]], order[i], now);
-      // click ripples
-      for (i = ripples.length - 1; i >= 0; i--) {
-        var r = ripples[i], ph = (now - r.t) / 700;
-        if (ph >= 1) { ripples.splice(i, 1); continue; }
-        ctx.strokeStyle = "rgba(" + r.rgb + "," + (1 - ph).toFixed(2) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(r.x, r.y, 10 + ph * 70, 0, 6.2832); ctx.stroke();
+      var act = Math.max(0, Math.min(n - 1, Math.round(pos)));
+      card.style.setProperty("--c", items[act].rgb);
+      [].forEach.call(dotsEl.children, function (d, i) { d.classList.toggle("on", i === act); });
+    }
+    function frame(t) {
+      var dt = Math.min(50, t - last || 16); last = t;
+      if (!drag) pos += (target - pos) * (1 - Math.exp(-dt / 120));
+      layout();
+      raf = (drag || Math.abs(target - pos) > .003) ? requestAnimationFrame(frame) : 0;
+      if (!raf) { pos = target; layout(); }
+    }
+    function go(t, user) {
+      target = Math.max(0, Math.min(items.length - 1, t));
+      if (user) hold = Date.now() + 9000;
+      if (reduce) { pos = target; layout(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }
+    deck.addEventListener("pointerdown", function (e) { drag = true; moved = 0; sx = e.clientX; spos = pos; hold = Date.now() + 9000; card.classList.add("touched"); });
+    deck.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 6) {
+        if (!deck.hasPointerCapture || !deck.hasPointerCapture(e.pointerId)) { try { deck.setPointerCapture(e.pointerId); } catch (x) {} }
+        pos = Math.max(-.3, Math.min(items.length - 1 + .3, spos - dx / step)); layout();
       }
-    }
-    function loop(t) { draw(t); raf = (visible && !document.hidden && !reduce && items.length && root.getAttribute("data-perf") !== "lite") ? requestAnimationFrame(loop) : 0; }
-    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
-    function hit(e) {
-      var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, found = -1;
-      for (var i = 0; i < rects.length; i++) { var r = rects[i]; if (r && x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) found = i; }
-      return found;
-    }
-    cv.addEventListener("pointerdown", function (e) { drag = true; moved = 0; lx = e.clientX; card.classList.add("touched"); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
-    cv.addEventListener("pointermove", function (e) {
-      if (drag) { var dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); ang += dx * .006; speed = Math.max(-.003, Math.min(.003, dx * .0004)); }
-      else { hover = hit(e); cv.style.cursor = hover >= 0 ? "pointer" : "grab"; }
-      if (!raf) draw(performance.now());
     });
-    cv.addEventListener("pointerleave", function () { hover = -1; });
-    function up(e) {
-      var wasDrag = moved > 6; drag = false;
-      if (!wasDrag && e.type === "pointerup") {
-        var h = hit(e);
-        if (h >= 0) {
-          var it = items[h], r = rects[h];
-          ripples.push({ x: r[0] + r[2] / 2, y: r[1] + r[3] / 2, t: performance.now(), rgb: it.rgb });
-          if (it.more) setView("configs"); else copyText(it.raw);
-        }
+    function end() { if (!drag) return; drag = false; if (moved > 6) go(Math.round(pos), true); }
+    deck.addEventListener("pointerup", end); deck.addEventListener("pointercancel", end);
+    deck.addEventListener("click", function (e) {
+      if (moved > 6) return;
+      var el = e.target.closest && e.target.closest(".dk"); if (!el) return;
+      var i = +el.getAttribute("data-i"), btn = e.target.closest("[data-a]");
+      if (i !== Math.round(target)) { go(i, true); return; }
+      if (btn && btn.getAttribute("data-a") === "qr") {
+        var idx = -1; (state.configItems || []).forEach(function (c, k) { if (c.payload === items[i].raw) idx = k; });
+        var b = idx >= 0 && document.querySelector('#config-list .config-card[data-index="' + idx + '"] [data-action="qr"]');
+        if (b) { b.click(); return; }
       }
-      kick();
-    }
-    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); }).observe(card);
-    if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(card); else window.addEventListener("resize", size);
-    document.addEventListener("visibilitychange", kick);
-    readCols(); sync(); size(); kick();
-    setInterval(sync, 700);
+      copyText(items[i].raw, btn || el.querySelector(".dk-copy"));
+    });
+    dotsEl.addEventListener("click", function (e) { var d = e.target.closest("i"); if (d) go(+d.getAttribute("data-i"), true); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(card);
+    if (window.ResizeObserver) new ResizeObserver(function () { measure(); layout(); }).observe(card);
+    setInterval(function () {
+      sync();
+      if (!visible || document.hidden || drag || reduce || items.length < 2 || Date.now() < hold) return;
+      var t = Math.round(target) + dirn; if (t >= items.length || t < 0) { dirn = -dirn; t = Math.round(target) + dirn; }
+      go(t, false);
+    }, 3600);
+    sync();
   })();
 
   init();
